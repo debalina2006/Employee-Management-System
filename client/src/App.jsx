@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
-const API = 'https://employee-management-system-1-vk9c.onrender.com/api/employees';
+
+const API = 'https://employee-management-system-1-vk9c.onrender.com/api/employees'
 
 const emptyForm = {
   name: '',
@@ -28,6 +29,19 @@ function App() {
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('success')
   const [activeMenu, setActiveMenu] = useState('dashboard')
+
+  // Day / Night Theme
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('ems-theme') === 'dark'
+  )
+
+  const toggleTheme = () => {
+    setDarkMode(prev => {
+      const next = !prev
+      localStorage.setItem('ems-theme', next ? 'dark' : 'light')
+      return next
+    })
+  }
 
   // Sidebar Navigation
   const scrollToSection = (sectionId, menuName) => {
@@ -56,7 +70,6 @@ function App() {
 
       const data = await response.json()
       setEmployees(data)
-
     } catch (error) {
       showMessage('Server connection failed. Please try again.', 'error')
     } finally {
@@ -101,7 +114,6 @@ function App() {
     }
 
     setErrors(newErrors)
-
     return Object.keys(newErrors).length === 0
   }
 
@@ -166,7 +178,6 @@ function App() {
       )
 
       await fetchEmployees()
-
     } catch (error) {
       showMessage(error.message || 'Server connection failed.', 'error')
     } finally {
@@ -216,7 +227,6 @@ function App() {
       showMessage('Employee deleted successfully!', 'success')
 
       await fetchEmployees()
-
     } catch (error) {
       setDeleteId(null)
       showMessage(error.message || 'Could not delete employee.', 'error')
@@ -259,7 +269,7 @@ function App() {
   ).size
 
   return (
-    <div className="dashboard">
+    <div className={`dashboard ${darkMode ? 'dark-theme' : 'light-theme'}`}>
 
       {/* SIDEBAR */}
       <aside className="sidebar">
@@ -303,8 +313,18 @@ function App() {
             <p>Welcome back! Here's your workforce overview.</p>
           </div>
 
-          <div className="admin">
-            <span>●</span> Admin
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+            >
+              {darkMode ? '☀️ Day Mode' : '🌙 Night Mode'}
+            </button>
+
+            <div className="admin">
+              <span>●</span> Admin
+            </div>
           </div>
         </header>
 
@@ -380,7 +400,6 @@ function App() {
           {/* EMPLOYEE TABLE */}
           <div className="table-wrapper">
             <table>
-
               <thead>
                 <tr>
                   <th>Employee Name</th>
@@ -393,7 +412,6 @@ function App() {
               </thead>
 
               <tbody>
-
                 {loading ? (
                   <tr>
                     <td colSpan="6" className="empty">
@@ -401,10 +419,8 @@ function App() {
                     </td>
                   </tr>
                 ) : sortedEmployees.length > 0 ? (
-
                   sortedEmployees.map(emp => (
                     <tr key={emp._id}>
-
                       <td>
                         <div className="employee-name">
                           <div className="avatar">
@@ -445,20 +461,15 @@ function App() {
                           Delete
                         </button>
                       </td>
-
                     </tr>
                   ))
-
                 ) : (
-
                   <tr>
                     <td colSpan="6" className="empty">
                       No employees found.
                     </td>
                   </tr>
-
                 )}
-
               </tbody>
             </table>
           </div>
@@ -472,80 +483,31 @@ function App() {
         {/* SETTINGS SECTION */}
         <section
           id="settings-section"
-          style={{
-            marginTop: '32px',
-            padding: '32px',
-            background: '#ffffff',
-            borderRadius: '24px',
-            boxShadow: '0 8px 30px rgba(25, 20, 50, 0.04)',
-            scrollMarginTop: '24px'
-          }}
+          className="settings-section"
+          style={{ scrollMarginTop: '24px' }}
         >
-          <div style={{ marginBottom: '26px' }}>
-            <h2 style={{ margin: 0, fontSize: '26px', color: '#171426' }}>
-              Settings
-            </h2>
-            <p style={{ margin: '8px 0 0', color: '#92919f' }}>
-              Manage your application preferences and account information.
-            </p>
+          <div className="settings-heading">
+            <h2>Settings</h2>
+            <p>Manage your application preferences and account information.</p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '20px'
-            }}
-          >
-            <div
-              style={{
-                padding: '24px',
-                border: '1px solid #eeeaf5',
-                borderRadius: '18px',
-                background: '#fcfbff'
-              }}
-            >
-              <div style={{ fontSize: '13px', color: '#8b879b', marginBottom: '10px' }}>
-                ACCOUNT PROFILE
-              </div>
-              <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>Admin</h3>
-              <p style={{ margin: 0, color: '#92919f', fontSize: '14px' }}>
-                Administrator account
-              </p>
+          <div className="settings-grid">
+            <div className="settings-card">
+              <div className="settings-label">ACCOUNT PROFILE</div>
+              <h3>Admin</h3>
+              <p>Administrator account</p>
             </div>
 
-            <div
-              style={{
-                padding: '24px',
-                border: '1px solid #eeeaf5',
-                borderRadius: '18px',
-                background: '#fcfbff'
-              }}
-            >
-              <div style={{ fontSize: '13px', color: '#8b879b', marginBottom: '10px' }}>
-                APPLICATION
-              </div>
-              <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>
-                Employee Management System
-              </h3>
-              <p style={{ margin: 0, color: '#92919f', fontSize: '14px' }}>
-                Manage employees, departments and salary records.
-              </p>
+            <div className="settings-card">
+              <div className="settings-label">APPLICATION</div>
+              <h3>Employee Management System</h3>
+              <p>Manage employees, departments and salary records.</p>
             </div>
           </div>
 
-          <div
-            style={{
-              marginTop: '20px',
-              padding: '24px',
-              border: '1px solid #eeeaf5',
-              borderRadius: '18px'
-            }}
-          >
-            <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>Employee data</h3>
-            <p style={{ margin: '0 0 18px', color: '#92919f', fontSize: '14px' }}>
-              Refresh the employee list from the connected server.
-            </p>
+          <div className="settings-data">
+            <h3>Employee data</h3>
+            <p>Refresh the employee list from the connected server.</p>
             <button
               type="button"
               className="add-btn"
@@ -553,6 +515,18 @@ function App() {
               disabled={loading}
             >
               {loading ? 'Refreshing...' : 'Refresh Employee Data'}
+            </button>
+          </div>
+
+          <div className="settings-data">
+            <h3>Appearance</h3>
+            <p>Choose the theme for your dashboard.</p>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+            >
+              {darkMode ? '☀️ Switch to Day Mode' : '🌙 Switch to Night Mode'}
             </button>
           </div>
         </section>
@@ -566,13 +540,11 @@ function App() {
             if (e.target === e.currentTarget) closeForm()
           }}
         >
-
           <form
             className="employee-modal"
             onSubmit={handleSubmit}
             noValidate
           >
-
             <div className="modal-header">
               <div>
                 <h2>
@@ -600,9 +572,7 @@ function App() {
                 setErrors({ ...errors, name: '' })
               }}
             />
-            {errors.name && (
-              <p className="field-error">{errors.name}</p>
-            )}
+            {errors.name && <p className="field-error">{errors.name}</p>}
 
             <label>Department</label>
             <input
@@ -614,9 +584,7 @@ function App() {
                 setErrors({ ...errors, department: '' })
               }}
             />
-            {errors.department && (
-              <p className="field-error">{errors.department}</p>
-            )}
+            {errors.department && <p className="field-error">{errors.department}</p>}
 
             <label>Role</label>
             <input
@@ -628,9 +596,7 @@ function App() {
                 setErrors({ ...errors, role: '' })
               }}
             />
-            {errors.role && (
-              <p className="field-error">{errors.role}</p>
-            )}
+            {errors.role && <p className="field-error">{errors.role}</p>}
 
             <label>Salary (₹)</label>
             <input
@@ -644,9 +610,7 @@ function App() {
                 setErrors({ ...errors, salary: '' })
               }}
             />
-            {errors.salary && (
-              <p className="field-error">{errors.salary}</p>
-            )}
+            {errors.salary && <p className="field-error">{errors.salary}</p>}
 
             <label>Joining Date</label>
             <input
@@ -657,12 +621,9 @@ function App() {
                 setErrors({ ...errors, joinDate: '' })
               }}
             />
-            {errors.joinDate && (
-              <p className="field-error">{errors.joinDate}</p>
-            )}
+            {errors.joinDate && <p className="field-error">{errors.joinDate}</p>}
 
             <div className="modal-actions">
-
               <button
                 type="button"
                 className="cancel-btn"
@@ -683,14 +644,12 @@ function App() {
                     ? 'Update Employee'
                     : 'Save Employee'}
               </button>
-
             </div>
-
           </form>
         </div>
       )}
 
-      {/* CUSTOM DELETE CONFIRMATION */}
+      {/* DELETE CONFIRMATION */}
       {deleteId && (
         <div
           className="delete-overlay"
@@ -700,9 +659,7 @@ function App() {
             }
           }}
         >
-
           <div className="delete-modal">
-
             <div className="delete-icon">
               <span>!</span>
             </div>
@@ -715,7 +672,6 @@ function App() {
             </p>
 
             <div className="delete-modal-actions">
-
               <button
                 className="delete-cancel-btn"
                 onClick={() => setDeleteId(null)}
@@ -731,9 +687,7 @@ function App() {
               >
                 {deleting ? 'Deleting...' : 'Yes, Delete'}
               </button>
-
             </div>
-
           </div>
         </div>
       )}
