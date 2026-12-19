@@ -282,6 +282,13 @@ function App() {
           ♙ Employees
         </div>
 
+        <div
+          className={`menu ${activeMenu === 'settings' ? 'active' : ''}`}
+          onClick={() => scrollToSection('settings-section', 'settings')}
+        >
+          ⚙ Settings
+        </div>
+
         <div className="sidebar-bottom">
           Employee Management System
         </div>
@@ -461,6 +468,94 @@ function App() {
             Showing {sortedEmployees.length} of {employees.length} employees
           </div>
 
+        </section>
+
+        {/* SETTINGS SECTION */}
+        <section
+          id="settings-section"
+          style={{
+            marginTop: '32px',
+            padding: '32px',
+            background: '#ffffff',
+            borderRadius: '24px',
+            boxShadow: '0 8px 30px rgba(25, 20, 50, 0.04)',
+            scrollMarginTop: '24px'
+          }}
+        >
+          <div style={{ marginBottom: '26px' }}>
+            <h2 style={{ margin: 0, fontSize: '26px', color: '#171426' }}>
+              Settings
+            </h2>
+            <p style={{ margin: '8px 0 0', color: '#92919f' }}>
+              Manage your application preferences and account information.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '20px'
+            }}
+          >
+            <div
+              style={{
+                padding: '24px',
+                border: '1px solid #eeeaf5',
+                borderRadius: '18px',
+                background: '#fcfbff'
+              }}
+            >
+              <div style={{ fontSize: '13px', color: '#8b879b', marginBottom: '10px' }}>
+                ACCOUNT PROFILE
+              </div>
+              <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>Admin</h3>
+              <p style={{ margin: 0, color: '#92919f', fontSize: '14px' }}>
+                Administrator account
+              </p>
+            </div>
+
+            <div
+              style={{
+                padding: '24px',
+                border: '1px solid #eeeaf5',
+                borderRadius: '18px',
+                background: '#fcfbff'
+              }}
+            >
+              <div style={{ fontSize: '13px', color: '#8b879b', marginBottom: '10px' }}>
+                APPLICATION
+              </div>
+              <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>
+                Employee Management System
+              </h3>
+              <p style={{ margin: 0, color: '#92919f', fontSize: '14px' }}>
+                Manage employees, departments and salary records.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style={{
+              marginTop: '20px',
+              padding: '24px',
+              border: '1px solid #eeeaf5',
+              borderRadius: '18px'
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', color: '#211b35' }}>Employee data</h3>
+            <p style={{ margin: '0 0 18px', color: '#92919f', fontSize: '14px' }}>
+              Refresh the employee list from the connected server.
+            </p>
+            <button
+              type="button"
+              className="add-btn"
+              onClick={fetchEmployees}
+              disabled={loading}
+            >
+              {loading ? 'Refreshing...' : 'Refresh Employee Data'}
+            </button>
+          </div>
         </section>
       </main>
 
