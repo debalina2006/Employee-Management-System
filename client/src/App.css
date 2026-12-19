@@ -1223,3 +1223,51 @@ select {
     border-color .25s ease,
     box-shadow .25s ease;
 }
+
+/* Fix Employee Dashboard visibility in Light Theme */
+
+.light-theme {
+  background: #f5f8ff;
+  color: #25263a;
+}
+
+.light-theme .main {
+  background: #f5f8ff;
+  color: #25263a;
+}
+
+.light-theme .topbar,
+.light-theme .employee-section,
+.light-theme .stat-card,
+.light-theme .settings-card {
+  background: #ffffff;
+  color: #25263a;
+}
+
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme p,
+.light-theme th,
+.light-theme td,
+.light-theme .employee-name {
+  color: #25263a;
+}
+
+.light-theme .employee-section table {
+  color: #25263a;
+}
+
+.light-theme .employee-section thead th {
+  color: #64748b;
+  background: #f8faff;
+}
+
+.light-theme .employee-section tbody td {
+  color: #334155;
+}
+
+.light-theme .settings-data {
+  background: #ffffff;
+  color: #25263a;
+}
