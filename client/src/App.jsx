@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
-
-const API = 'http://127.0.0.1:5000/api/employees'
+const API = 'https://employee-management-system-1-vk9c.onrender.com/api/employees';
 
 const emptyForm = {
   name: '',
