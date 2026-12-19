@@ -1271,3 +1271,33 @@ select {
   background: #ffffff;
   color: #25263a;
 }
+
+/* Center Welcome Back heading on mobile */
+
+@media (max-width: 750px) {
+  .topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .topbar h1 {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .topbar p {
+    text-align: center;
+    width: 100%;
+  }
+
+  .header-actions {
+    justify-content: center;
+    width: 100%;
+  }
+}
