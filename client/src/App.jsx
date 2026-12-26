@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API ='https://employee-management-system-4-5vck.onrender.com/api/employees';
+const API = "https://employee-management-system-5-w80l.onrender.com/api/employees";
 const emptyForm = {
   name: '',
   department: '',
