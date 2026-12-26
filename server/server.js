@@ -16,6 +16,9 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
+app.use(express.json());
+
 // Employee Routes
 const employeeRoutes = require("./routes/employeeRoutes");
 app.use("/api/employees", employeeRoutes);
